@@ -1,3 +1,8 @@
+1.6.13 (2026-12-16)
+-------------------
+
+* Fix PHP 8.6 deprecation of `spl_object_hash()` by using `spl_object_id()` where available (#299)
+
 1.6.12 (2024-08-29)
 -------------------
 
