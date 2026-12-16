@@ -13,6 +13,8 @@ namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
 use DOMDocument;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -25,6 +27,8 @@ use function file_get_contents;
  * @group  issue_128
  * @since  1.5.0
  */
+#[Group('issue_104')]
+#[Group('issue_128')]
 class Issue104TestCase extends TestCase
 {
     /** @var string */
@@ -43,6 +47,7 @@ class Issue104TestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function vfsStreamCanHandleUrlEncodedPathPassedByInternalPhpCode(): void
     {
         $doc = new DOMDocument();
@@ -52,6 +57,7 @@ class Issue104TestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function vfsStreamCanHandleUrlEncodedPath(): void
     {
         assertThat(

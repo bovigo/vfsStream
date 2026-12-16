@@ -79,6 +79,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      *
      * @test
      */
+    #[Test]
     public function resetByRegister(): void
     {
         vfsStream::setup();
@@ -89,6 +90,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function setRootReturnsRoot(): void
     {
         vfsStreamWrapper::register();
@@ -99,6 +101,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function filesizeOfDirectoryIsZero(): void
     {
         assertThat(filesize($this->root->url()), equals(0));
@@ -107,6 +110,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function filesizeOfFile(): void
     {
         assertThat(filesize($this->fileInSubdir->url()), equals(6));
@@ -116,6 +120,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  elements
      */
+    #[Test]
+    #[DataProvider('elements')]
     public function file_existsReturnsTrueForAllExistingFilesAndDirectories(string $element): void
     {
         assertTrue(file_exists($this->$element->url()));
@@ -124,6 +130,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function file_existsReturnsFalseForNonExistingFiles(): void
     {
         assertFalse(file_exists($this->root->url() . '/doesNotExist'));
@@ -132,6 +139,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function filemtime(): void
     {
         $this->root->lastModified(100)
@@ -180,6 +188,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function dirnameReturnsDirectoryPath(): void
     {
         assertThat(
@@ -193,6 +202,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      *
      * @test
      */
+    #[Test]
     public function dirnameForNonExistingPathDoesNotWork(): void
     {
         assertThat(
@@ -251,6 +261,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function nonExistingIsNotReadable(): void
     {
         assertFalse(is_readable(vfsStream::url('doesNotExist')));
@@ -305,6 +316,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  elements
      */
+    #[Test]
+    #[DataProvider('elements')]
     public function is_writable(string $element): void
     {
         assertTrue(is_writable($this->$element->url()));
@@ -315,6 +328,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  elements
      */
+    #[Test]
+    #[DataProvider('elements')]
     public function isNotWritableWithoutWritePermissions(string $element): void
     {
         $this->$element->chmod(0444);
@@ -324,6 +339,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function nonExistingIsNotWritable(): void
     {
         assertFalse(is_writable(vfsStream::url('doesNotExist')));
@@ -333,6 +349,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group issue_167
      */
+    #[Test]
+    #[Group('issue_167')]
     public function fileNotOwnedByUserOrGroupIsNotWritable(): void
     {
         $this->root->chown(vfsStream::getCurrentUser());
@@ -356,6 +374,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group issue_167
      */
+    #[Test]
+    #[Group('issue_167')]
     public function fileNotOwnedByUserOrGroupIsWritable(): void
     {
         $this->root->chown(vfsStream::getCurrentUser());
@@ -373,6 +393,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function nonExistingIsNotExecutable(): void
     {
         assertFalse(is_executable(vfsStream::url('doesNotExist')));
@@ -381,6 +402,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function isNotExecutableByDefault(): void
     {
         assertFalse(is_executable($this->fileInSubdir->url()));
@@ -389,6 +411,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function isExecutableWithCorrectPermission(): void
     {
         $this->fileInSubdir->chmod(0766);
@@ -399,6 +422,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group issue_167
      */
+    #[Test]
+    #[Group('issue_167')]
     public function fileNotOwnedByUserOrGroupIsNotExecutable(): void
     {
         $this->root->chown(vfsStream::getCurrentUser());
@@ -422,6 +447,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group issue_167
      */
+    #[Test]
+    #[Group('issue_167')]
     public function fileNotOwnedByUserOrGroupIsExecutable(): void
     {
         $this->root->chown(vfsStream::getCurrentUser());
@@ -439,6 +466,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function directoriesAreSometimesExecutable(): void
     {
         $this->root->chmod(0766);
@@ -458,6 +486,9 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @dataProvider  elements
      * @group  permissions
      */
+    #[Test]
+    #[DataProvider('elements')]
+    #[Group('permissions')]
     public function filePermissionsAreReturned(string $element, int $permissions): void
     {
         assertThat(decoct(fileperms($this->$element->url())), equals($permissions));
@@ -468,6 +499,8 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  permissions
      */
+    #[Test]
+    #[Group('permissions')]
     public function filePermissionsCanBeChanged(): void
     {
         $this->root->chmod(0755);
@@ -479,6 +512,9 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_11
      * @group  permissions
      */
+    #[Test]
+    #[Group('issue_11')]
+    #[Group('permissions')]
     public function chmodModifiesPermissions(): void
     {
         assertTrue(chmod($this->root->url(), 0755));
@@ -490,6 +526,9 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_11
      * @group  permissions
      */
+    #[Test]
+    #[Group('issue_11')]
+    #[Group('permissions')]
     public function chownChangesUser(): void
     {
         assertTrue(chown($this->root->url(), vfsStream::OWNER_USER_1));
@@ -502,6 +541,9 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_11
      * @group  permissions
      */
+    #[Test]
+    #[Group('issue_11')]
+    #[Group('permissions')]
     public function chgrpChangesGroup(): void
     {
         assertTrue(chgrp($this->root->url(), vfsStream::GROUP_USER_1));
@@ -878,6 +920,7 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
      */
     #[Test]
     #[DataProvider('elements')]
+    #[Group('issue_34')]
     public function pathesAreCorrectlySet(string $element): void
     {
         assertThat($this->$element->path(), equals(vfsStream::path($this->$element->url())));

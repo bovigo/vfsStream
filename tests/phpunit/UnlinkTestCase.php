@@ -41,7 +41,7 @@ class UnlinkTestCase extends TestCase
      * @group  issue_51
      */
     #[Test]
-    #[Group('isse_51')]
+    #[Group('issue_51')]
     public function canUnlinkNonWritableFileFromWritableDirectory(): void
     {
         $structure = ['test_directory' => ['test.file' => '']];
@@ -72,7 +72,7 @@ class UnlinkTestCase extends TestCase
      * @group  issue_68
      */
     #[Test]
-    #[Grop('issue_68')]
+    #[Group('issue_68')]
     public function unlinkNonExistingFileTriggersError(): void
     {
         vfsStream::setup();

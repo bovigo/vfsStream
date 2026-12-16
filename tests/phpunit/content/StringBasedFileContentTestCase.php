@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests\content;
 
 use bovigo\vfs\content\StringBasedFileContent;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertEmptyString;
@@ -30,6 +32,7 @@ use const SEEK_SET;
  * @since  1.3.0
  * @group  issue_79
  */
+#[Group('issue_79')]
 class StringBasedFileContentTestCase extends TestCase
 {
     /**
@@ -50,6 +53,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasContentOriginallySet(): void
     {
         assertThat($this->stringBasedFileContent->content(), equals('foobarbaz'));
@@ -58,6 +62,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasNotReachedEofAfterCreation(): void
     {
         assertFalse($this->stringBasedFileContent->eof());
@@ -66,6 +71,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function sizeEqualsLengthOfGivenString(): void
     {
         assertThat($this->stringBasedFileContent->size(), equals(9));
@@ -74,6 +80,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readReturnsSubstringWithRequestedLength(): void
     {
         assertThat($this->stringBasedFileContent->read(3), equals('foo'));
@@ -82,6 +89,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readMovesOffset(): void
     {
         assertThat($this->stringBasedFileContent->read(3), equals('foo'));
@@ -92,6 +100,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readMoreThanSizeReturnsWholeContent(): void
     {
         assertThat($this->stringBasedFileContent->read(10), equals('foobarbaz'));
@@ -100,6 +109,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readAfterEndReturnsEmptyString(): void
     {
         $this->stringBasedFileContent->read(9);
@@ -109,6 +119,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readDoesNotChangeSize(): void
     {
         $this->stringBasedFileContent->read(3);
@@ -118,6 +129,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readLessThenSizeDoesNotReachEof(): void
     {
         $this->stringBasedFileContent->read(3);
@@ -127,6 +139,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readSizeReachesEof(): void
     {
         $this->stringBasedFileContent->read(9);
@@ -136,6 +149,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readMoreThanSizeReachesEof(): void
     {
         $this->stringBasedFileContent->read(10);
@@ -145,6 +159,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function seekWithInvalidOptionReturnsFalse(): void
     {
         assertFalse($this->stringBasedFileContent->seek(0, 55));
@@ -153,6 +168,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function canSeekToGivenOffset(): void
     {
         assertTrue($this->stringBasedFileContent->seek(5, SEEK_SET));
@@ -162,6 +178,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function canSeekFromCurrentOffset(): void
     {
         $this->stringBasedFileContent->seek(5, SEEK_SET);
@@ -172,6 +189,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function canSeekToEnd(): void
     {
         assertTrue($this->stringBasedFileContent->seek(0, SEEK_END));
@@ -181,6 +199,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeOverwritesExistingContentWhenOffsetNotAtEof(): void
     {
         assertThat($this->stringBasedFileContent->write('bar'), equals(3));
@@ -190,6 +209,7 @@ class StringBasedFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeAppendsContentWhenOffsetAtEof(): void
     {
         $this->stringBasedFileContent->seek(0, SEEK_END);
@@ -202,6 +222,8 @@ class StringBasedFileContentTestCase extends TestCase
      * @group  issue_33
      * @since  1.1.0
      */
+    #[Test]
+    #[Group('issue_33')]
     public function truncateRemovesSuperflouosContent(): void
     {
         assertTrue($this->stringBasedFileContent->truncate(6));
@@ -213,6 +235,8 @@ class StringBasedFileContentTestCase extends TestCase
      * @group  issue_33
      * @since  1.1.0
      */
+    #[Test]
+    #[Group('issue_33')]
     public function truncateDecreasesSize(): void
     {
         assertTrue($this->stringBasedFileContent->truncate(6));
@@ -224,6 +248,8 @@ class StringBasedFileContentTestCase extends TestCase
      * @group  issue_33
      * @since  1.1.0
      */
+    #[Test]
+    #[Group('issue_33')]
     public function truncateToGreaterSizeAddsZeroBytes(): void
     {
         assertTrue($this->stringBasedFileContent->truncate(25));
@@ -238,6 +264,8 @@ class StringBasedFileContentTestCase extends TestCase
      * @group  issue_33
      * @since  1.1.0
      */
+    #[Test]
+    #[Group('issue_33')]
     public function truncateToGreaterSizeIncreasesSize(): void
     {
         assertTrue($this->stringBasedFileContent->truncate(25));

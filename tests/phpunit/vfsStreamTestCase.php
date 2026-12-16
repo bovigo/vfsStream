@@ -211,6 +211,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_14')]
+    #[Group('issue_20')]
     public function setupWithEmptyStructureIsEqualToSetup(): void
     {
         $root = vfsStream::setup('example', 0755, []);
@@ -223,6 +226,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_14')]
+    #[Group('issue_20')]
     public function setupArraysAreTurnedIntoSubdirectories(): void
     {
         $root = vfsStream::setup('root', null, ['test' => []]);
@@ -241,6 +247,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_14')]
+    #[Group('issue_20')]
     public function setupStringsAreTurnedIntoFilesWithContent(): void
     {
         $root = vfsStream::setup('root', null, ['test.txt' => 'some content']);
@@ -255,6 +264,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_14')]
+    #[Group('issue_20')]
     public function setupWorksRecursively(): void
     {
         $root = vfsStream::setup(
@@ -286,6 +298,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_17
      * @group  issue_20
      */
+    #[Test]
+    #[Group('issue_17')]
+    #[Group('issue_20')]
     public function setupCastsNumericDirectoriesToStrings(): void
     {
         $root = vfsStream::setup(
@@ -306,6 +321,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createArraysAreTurnedIntoSubdirectories(): void
     {
         $baseDir = vfsStream::create(['test' => []], vfsStream::newDirectory('baseDir'));
@@ -320,6 +337,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createArraysAreTurnedIntoSubdirectoriesOfRoot(): void
     {
         $root = vfsStream::setup();
@@ -338,6 +357,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createThrowsExceptionIfNoBaseDirGivenAndNoRootSet(): void
     {
         expect(static function (): void {
@@ -351,6 +372,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createWorksRecursively(): void
     {
         $baseDir = vfsStream::create(
@@ -383,6 +406,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createWorksRecursivelyWithRoot(): void
     {
         $root = vfsStream::setup();
@@ -414,6 +439,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createStringsAreTurnedIntoFilesWithContent(): void
     {
         $baseDir = vfsStream::create(
@@ -430,6 +457,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createStringsAreTurnedIntoFilesWithContentWithRoot(): void
     {
         $root = vfsStream::setup();
@@ -444,6 +473,8 @@ class vfsStreamTestCase extends TestCase
      * @group issue_20
      * @since 0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createCastsNumericDirectoriesToStrings(): void
     {
         $baseDir = vfsStream::create(
@@ -461,6 +492,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_20
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_20')]
     public function createCastsNumericDirectoriesToStringsWithRoot(): void
     {
         $root = vfsStream::setup();
@@ -476,6 +509,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_10
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_10')]
     public function inspectReturnsGivenVisitor(): void
     {
         $content = NewInstance::of(vfsStreamContent::class);
@@ -488,6 +523,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_10
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_10')]
     public function inspectWithContentGivesContentToVisitor(): void
     {
         $content = NewInstance::of(vfsStreamContent::class);
@@ -500,6 +537,8 @@ class vfsStreamTestCase extends TestCase
      * @test
      * @group  issue_10
      */
+    #[Test]
+    #[Group('issue_10')]
     public function inspectWithoutContentGivesRootToVisitor(): void
     {
         $root = vfsStream::setup();
@@ -513,6 +552,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_10
      * @since  0.10.0
      */
+    #[Test]
+    #[Group('issue_10')]
     public function inspectWithoutContentAndWithoutRootThrowsInvalidArgumentException(): void
     {
         $visitor = NewInstance::of(vfsStreamVisitor::class);
@@ -534,6 +575,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_4
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_4')]
     public function copyFromFileSystemThrowsExceptionIfNoBaseDirGivenAndNoRootSet(): void
     {
         expect(function (): void {
@@ -546,6 +589,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_4
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_4')]
     public function copyFromEmptyFolder(): void
     {
         $baseDir = vfsStream::copyFromFileSystem(
@@ -561,6 +606,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_4
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_4')]
     public function copyFromEmptyFolderWithRoot(): void
     {
         $root = vfsStream::setup();
@@ -577,6 +624,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_4
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_4')]
     public function copyFromWithSubFolders(): void
     {
         $baseDir = vfsStream::copyFromFileSystem(
@@ -592,6 +641,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_4
      * @since  0.11.0
      */
+    #[Test]
+    #[Group('issue_4')]
     public function copyFromWithSubFoldersWithRoot(): void
     {
         $root = vfsStream::setup();
@@ -619,6 +670,9 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_29
      * @since  0.11.2
      */
+    #[Test]
+    #[Group('issue_4')]
+    #[Group('issue_29')]
     public function copyFromPreservesFilePermissions(): void
     {
         if (DIRECTORY_SEPARATOR !== '/') {
@@ -645,6 +699,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_91
      * @since  1.5.0
      */
+    #[Test]
+    #[Group('issue_91')]
     public function copyFromFileSystemMocksLargeFiles(): void
     {
         if (DIRECTORY_SEPARATOR !== '/') {
@@ -665,6 +721,8 @@ class vfsStreamTestCase extends TestCase
      * @group  issue_121
      * @since  1.6.1
      */
+    #[Test]
+    #[Group('issue_121')]
     public function createDirectoryWithTrailingSlashShouldNotCreateSubdirectoryWithEmptyName(): void
     {
         $directory = vfsStream::newDirectory('foo/');
@@ -675,6 +733,8 @@ class vfsStreamTestCase extends TestCase
      * @test
      * @group  issue_149
      */
+    #[Test]
+    #[Group('issue_149')]
     public function addStructureHandlesVfsStreamFileObjects(): void
     {
         $structure = [
@@ -694,6 +754,8 @@ class vfsStreamTestCase extends TestCase
      * @test
      * @group  issue_149
      */
+    #[Test]
+    #[Group('issue_149')]
     public function createHandlesLargeFileContentObjects(): void
     {
         $structure = [

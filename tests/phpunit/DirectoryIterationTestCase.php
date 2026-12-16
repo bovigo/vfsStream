@@ -109,6 +109,8 @@ class DirectoryIterationTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  provideSwitchWithExpectations
      */
+    #[Test]
+    #[DataProvider('provideSwitchWithExpectations')]
     public function directoryIterationWithDot(callable $switchDotFiles, array $expectedDirectories): void
     {
         $switchDotFiles();
@@ -228,6 +230,8 @@ class DirectoryIterationTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  provideSwitchWithExpectations
      */
+    #[Test]
+    #[DataProvider('provideSwitchWithExpectations')]
     public function directoryIterationShouldBeIndependent(callable $switchDotFiles, array $expectedDirectories): void
     {
         $switchDotFiles();

@@ -477,6 +477,7 @@ class vfsStreamWrapperDirTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_23
      */
     #[Test]
+    #[Group('issue_23')]
     #[Group('bug_23')]
     public function unlinkCanNotRemoveNonEmptyDirectory(): void
     {
@@ -494,6 +495,7 @@ class vfsStreamWrapperDirTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_23
      */
     #[Test]
+    #[Group('issue_23')]
     #[Group('bug_23')]
     public function unlinkCanNotRemoveEmptyDirectory(): void
     {
@@ -511,6 +513,7 @@ class vfsStreamWrapperDirTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_32
      */
     #[Test]
+    #[Group('issue_32')]
     #[Group('bug_32')]
     public function canCreateFolderOfSameNameAsParentFolder(): void
     {
@@ -524,6 +527,7 @@ class vfsStreamWrapperDirTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue_32
      */
     #[Test]
+    #[Group('issue_32')]
     #[Group('bug_32')]
     public function canRetrieveFolderOfSameNameAsParentFolder(): void
     {

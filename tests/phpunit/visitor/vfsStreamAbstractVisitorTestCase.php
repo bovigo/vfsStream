@@ -18,6 +18,8 @@ use bovigo\vfs\vfsStreamDirectory;
 use bovigo\vfs\vfsStreamFile;
 use bovigo\vfs\visitor\vfsStreamAbstractVisitor;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\expect;
@@ -31,6 +33,7 @@ use function bovigo\callmap\verify;
  * @since  0.10.0
  * @group  issue_10
  */
+#[Group('issue_10')]
 class vfsStreamAbstractVisitorTestCase extends TestCase
 {
     /**
@@ -51,6 +54,7 @@ class vfsStreamAbstractVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitThrowsInvalidArgumentExceptionOnUnknownContentType(): void
     {
         $content = NewInstance::of(vfsStreamContent::class)->returns([
@@ -66,6 +70,7 @@ class vfsStreamAbstractVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitWithFileCallsVisitFile(): void
     {
         $file = new vfsStreamFile('foo.txt');
@@ -76,6 +81,7 @@ class vfsStreamAbstractVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitWithBlockEventuallyCallsVisitFile(): void
     {
         $block = new vfsStreamBlock('foo');
@@ -86,6 +92,7 @@ class vfsStreamAbstractVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitWithDirectoryCallsVisitDirectory(): void
     {
         $dir = new vfsStreamDirectory('bar');

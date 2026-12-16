@@ -16,6 +16,7 @@ use bovigo\vfs\content\StringBasedFileContent;
 use bovigo\vfs\OpenedFile;
 use bovigo\vfs\vfsStreamFile;
 use bovigo\vfs\vfsStreamWrapper;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 
@@ -333,6 +334,7 @@ class OpenedFileTestCase extends TestCase
      *
      * @dataProvider sampleSeeks
      */
+    #[DataProvider('sampleSeeks')]
     public function testSeekCallsContentSeek(int $offset, int $whence, array $expected): void
     {
         $this->base->returns(['seek' => (bool) rand(0, 1)]);

@@ -198,6 +198,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasChildAfterItHasBeenAdded(): void
     {
         $this->dir->addChild($this->createChild());
@@ -207,6 +208,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function returnsAddedInstance(): void
     {
         $content = $this->createChild();
@@ -217,6 +219,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function returnsListOfAll(): void
     {
         $content = $this->createChild();
@@ -227,6 +230,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function sizeOfDirectoryIs0(): void
     {
         assertThat($this->dir->size(), equals(0));
@@ -235,6 +239,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function sizeOfDirectoryIsAlways0(): void
     {
         $this->dir->addChild($this->createChild());
@@ -244,6 +249,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function summarizedSizeIs0WhenNoChildrenAdded(): void
     {
         assertThat($this->dir->sizeSummarized(), equals(0));
@@ -252,6 +258,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function summarizedSizeContainsSizeOfChildren(): void
     {
         $this->dir->addChild($this->createChild());
@@ -261,6 +268,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function summarizedSizeContainsSizeOfChildrenIncludingSubdirectories(): void
     {
         $subdir = vfsStream::newDirectory('subdir');
@@ -272,6 +280,7 @@ class vfsStreamDirectoryTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function childCanBeRemoved(): void
     {
         $this->dir->addChild($this->createChild());
@@ -384,6 +393,8 @@ class vfsStreamDirectoryTestCase extends TestCase
      * @test
      * @group  permissions
      */
+    #[Test]
+    #[Group('permissions')]
     public function currentGroupIsDefaultGroup(): void
     {
         assertThat($this->dir->getGroup(), equals(vfsStream::getCurrentGroup()));
@@ -394,6 +405,8 @@ class vfsStreamDirectoryTestCase extends TestCase
      * @test
      * @group  permissions
      */
+    #[Test]
+    #[Group('permissions')]
     public function groupCanBeChanged(): void
     {
         $this->dir->chgrp(vfsStream::GROUP_USER_1);

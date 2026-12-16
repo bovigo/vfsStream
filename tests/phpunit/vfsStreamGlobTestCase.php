@@ -34,6 +34,7 @@ class vfsStreamGlobTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function globDoesNotWorkWithVfsStreamUrls(): void
     {
         $root = vfsStream::setup('example');

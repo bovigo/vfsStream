@@ -13,6 +13,8 @@ namespace bovigo\vfs\tests\visitor;
 
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\visitor\vfsStreamStructureVisitor;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -26,6 +28,7 @@ use function bovigo\assert\predicate\equals;
  * @since  0.10.0
  * @group  issue_10
  */
+#[Group('issue_10')]
 class vfsStreamStructureVisitorTestCase extends TestCase
 {
     /** @var vfsStreamStructureVisitor */
@@ -39,6 +42,7 @@ class vfsStreamStructureVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitFileCreatesStructureForFile(): void
     {
         assertThat(
@@ -52,6 +56,7 @@ class vfsStreamStructureVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitFileCreatesStructureForBlock(): void
     {
         assertThat(
@@ -65,6 +70,7 @@ class vfsStreamStructureVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitDirectoryCreatesStructureForDirectory(): void
     {
         assertThat(
@@ -78,6 +84,7 @@ class vfsStreamStructureVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitRecursiveDirectoryStructure(): void
     {
         $structure = [

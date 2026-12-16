@@ -12,6 +12,9 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 
 use function bovigo\assert\assertEmptyString;
 use function bovigo\assert\assertFalse;
@@ -43,6 +46,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function file_get_contentsReturnsFileContents(): void
     {
         assertThat(file_get_contents($this->fileInRoot->url()), equals('file 2'));
@@ -51,6 +55,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function file_get_contentsReturnsFalseForDirectories(): void
     {
         assertFalse(@file_get_contents($this->subdir->url()));
@@ -61,6 +66,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  permissions
      * @group  bug_15
      */
+    #[Test]
+    #[Group('permissions')]
+    #[Group('bug_15')]
     public function file_get_contentsReturnsEmptyStringForNonReadableFile(): void
     {
         vfsStream::newFile('new.txt', 0000)->at($this->root)->withContent('content');
@@ -70,6 +78,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function file_put_contentsReturnsAmountOfWrittenBytes(): void
     {
         assertThat(
@@ -81,6 +90,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function file_put_contentsExistingFile(): void
     {
         file_put_contents($this->fileInRoot->url(), 'baz is not bar');
@@ -92,6 +102,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  permissions
      * @group  bug_15
      */
+    #[Test]
+    #[Group('permissions')]
+    #[Group('bug_15')]
     public function file_put_contentsExistingFileNonWritableDirectory(): void
     {
         $this->root->chmod(0000);
@@ -104,6 +117,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  permissions
      * @group  bug_15
      */
+    #[Test]
+    #[Group('permissions')]
+    #[Group('bug_15')]
     public function file_put_contentsExistingNonWritableFile(): void
     {
         $this->fileInRoot->chmod(0400);
@@ -116,6 +132,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      *
      * @test
      */
+    #[Test]
     public function file_put_contentsNonExistingFile(): void
     {
         file_put_contents($this->root->url() . '/baznot.bar', 'baz is not bar');
@@ -127,6 +144,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  permissions
      * @group  bug_15
      */
+    #[Test]
+    #[Group('permissions')]
+    #[Group('bug_15')]
     public function file_put_contentsNonExistingFileNonWritableDirectory(): void
     {
         $this->root->chmod(0000);
@@ -136,6 +156,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function filePointerKnowsPositionInFile(): void
     {
         $fp = fopen($this->fileInSubdir->url(), 'r');
@@ -159,6 +180,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @dataProvider  seekArgs
      */
+    #[Test]
+    #[DataProvider('seekArgs')]
     public function canSeekInFile(int $where, int $whence, int $pos): void
     {
         $fp = fopen($this->fileInSubdir->url(), 'r');
@@ -170,6 +193,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function recognizesEof(): void
     {
         $fp = fopen($this->fileInSubdir->url(), 'r');
@@ -181,6 +205,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function readsFromSeekedPosition(): void
     {
         $fp = fopen($this->fileInSubdir->url(), 'r');
@@ -192,6 +217,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function readingMovesPosition(): void
     {
         $fp = fopen($this->fileInSubdir->url(), 'r');
@@ -203,6 +229,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function is_fileReturnsFalseForDirectory(): void
     {
         assertFalse(is_file($this->root->url()));
@@ -211,6 +238,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function is_fileReturnsTrueForFile(): void
     {
         assertTrue(is_file($this->fileInSubdir->url()));
@@ -219,6 +247,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function is_fileReturnsFalseForNonExisting(): void
     {
         assertFalse(is_file($this->root->url() . '/doesNotExist'));
@@ -229,6 +258,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function issue13CanNotOverwriteFiles(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -242,6 +274,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function appendContentIfOpenedWithModeA(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -257,6 +292,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canOverwriteNonExistingFileWithModeX(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -271,6 +309,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotOverwriteExistingFileWithModeX(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -284,6 +325,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotOpenNonExistingFileReadonly(): void
     {
         assertFalse(@fopen(vfsStream::url('root/doesNotExist.txt'), 'rb'));
@@ -294,6 +338,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotOpenNonExistingFileReadAndWrite(): void
     {
         assertFalse(@fopen(vfsStream::url('root/doesNotExist.txt'), 'rb+'));
@@ -304,6 +351,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotOpenWithIllegalMode(): void
     {
         assertFalse(@fopen($this->fileInRoot->url(), 'invalid'));
@@ -314,6 +364,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotWriteToReadOnlyFile(): void
     {
         $fp = fopen($this->fileInRoot->url(), 'rb');
@@ -328,6 +381,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotReadFromWriteOnlyFileWithModeW(): void
     {
         $fp = fopen($this->fileInRoot->url(), 'wb');
@@ -344,6 +400,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotReadFromWriteOnlyFileWithModeA(): void
     {
         $fp = fopen($this->fileInRoot->url(), 'ab');
@@ -360,6 +419,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  issue7
      * @group  issue13
      */
+    #[Test]
+    #[Group('issue7')]
+    #[Group('issue13')]
     public function canNotReadFromWriteOnlyFileWithModeX(): void
     {
         $vfsFile = vfsStream::url('root/modeXtest.txt');
@@ -377,6 +439,9 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @group  permissions
      * @group  bug_15
      */
+    #[Test]
+    #[Group('permissions')]
+    #[Group('bug_15')]
     public function canNotRemoveFileFromDirectoryWithoutWritePermissions(): void
     {
         $this->root->chmod(0000);
@@ -388,6 +453,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function truncatesFileWhenOpenedWithModeW(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -401,6 +468,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function createsNonExistingFileWhenOpenedWithModeC(): void
     {
         $vfsFile = vfsStream::url('root/tobecreated.txt');
@@ -415,6 +484,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function createsNonExistingFileWhenOpenedWithModeCplus(): void
     {
         $vfsFile = vfsStream::url('root/tobecreated.txt');
@@ -429,6 +500,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function doesNotTruncateFileWhenOpenedWithModeC(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -442,6 +515,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function setsPointerToStartWhenOpenedWithModeC(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -455,6 +530,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function doesNotTruncateFileWhenOpenedWithModeCplus(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -468,6 +545,8 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
      * @test
      * @group  issue_30
      */
+    #[Test]
+    #[Group('issue_30')]
     public function setsPointerToStartWhenOpenedWithModeCplus(): void
     {
         $vfsFile = vfsStream::url('root/overwrite.txt');
@@ -480,6 +559,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function cannotOpenExistingNonwritableFileWithModeA(): void
     {
         $this->fileInSubdir->chmod(0400);
@@ -489,6 +569,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function cannotOpenExistingNonwritableFileWithModeW(): void
     {
         $this->fileInSubdir->chmod(0400);
@@ -498,6 +579,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function cannotOpenNonReadableFileWithModeR(): void
     {
         $this->fileInSubdir->chmod(0000);
@@ -507,6 +589,7 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
     /**
      * @test
      */
+    #[Test]
     public function cannotRenameToNonWritableDir(): void
     {
         $this->subdir->chmod(0000);

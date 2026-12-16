@@ -14,6 +14,8 @@ namespace bovigo\vfs\tests\visitor;
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\visitor\vfsStreamPrintVisitor;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -31,11 +33,13 @@ use function xml_parser_create;
  * @since  0.10.0
  * @group  issue_10
  */
+#[Group('issue_10')]
 class vfsStreamPrintVisitorTestCase extends TestCase
 {
     /**
      * @test
      */
+    #[Test]
     public function constructWithNonResourceThrowsInvalidArgumentException(): void
     {
         expect(static function (): void {
@@ -47,6 +51,7 @@ class vfsStreamPrintVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function constructWithNonStreamResourceThrowsInvalidArgumentException(): void
     {
         expect(static function (): void {
@@ -58,6 +63,7 @@ class vfsStreamPrintVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitFileWritesFileNameToStream(): void
     {
         $output = vfsStream::newFile('foo.txt')->at(vfsStream::setup());
@@ -69,6 +75,7 @@ class vfsStreamPrintVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitFileWritesBlockDeviceToStream(): void
     {
         $output = vfsStream::newFile('foo.txt')->at(vfsStream::setup());
@@ -80,6 +87,7 @@ class vfsStreamPrintVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitDirectoryWritesDirectoryNameToStream(): void
     {
         $output = vfsStream::newFile('foo.txt')->at(vfsStream::setup());
@@ -91,6 +99,7 @@ class vfsStreamPrintVisitorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function visitRecursiveDirectoryStructure(): void
     {
         $root = vfsStream::setup(

@@ -13,6 +13,8 @@ namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamDirectory;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -55,6 +57,7 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function filemtimeEqualStreamTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -66,6 +69,7 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function fileatimeEqualStreamTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -77,6 +81,7 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function filectimeEqualStreamTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -90,6 +95,9 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @group  issue_7
      * @group  issue_26
      */
+    #[Test]
+    #[Group('issue_7')]
+    #[Group('issue_26')]
     public function openFileChangesAttributeTimeOnly(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -108,6 +116,9 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @group  issue_7
      * @group  issue_26
      */
+    #[Test]
+    #[Group('issue_7')]
+    #[Group('issue_26')]
     public function fileGetContentsChangesAttributeTimeOnly(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -126,6 +137,9 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @group  issue_7
      * @group  issue_26
      */
+    #[Test]
+    #[Group('issue_7')]
+    #[Group('issue_26')]
     public function openFileWithTruncateChangesAttributeAndModificationTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -143,6 +157,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function readFileChangesAccessTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -164,6 +180,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function writeFileChangesModificationTime(): void
     {
         $file = vfsStream::newFile('foo.txt')
@@ -185,6 +203,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function createNewFileSetsAllTimesToCurrentTime(): void
     {
         $url = vfsStream::url('root/foo.txt');
@@ -198,6 +218,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function createNewFileChangesAttributeAndModificationTimeOfContainingDirectory(): void
     {
         $url = vfsStream::url('root/foo.txt');
@@ -229,6 +251,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function removeFileChangesAttributeAndModificationTimeOfContainingDirectory(): void
     {
         $file = vfsStream::newFile('baz.txt')
@@ -249,6 +273,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function renameFileChangesAttributeAndModificationTimeOfAffectedDirectories(): void
     {
         $target = vfsStream::newDirectory('target')
@@ -278,6 +304,8 @@ class vfsStreamWrapperFileTimesTestCase extends TestCase
      * @test
      * @group  issue_7
      */
+    #[Test]
+    #[Group('issue_7')]
     public function renameFileDoesNotChangeFileTimesOfFileItself(): void
     {
         vfsStream::newDirectory('target')->at($this->root);

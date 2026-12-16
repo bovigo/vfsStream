@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertFalse;
@@ -31,6 +33,7 @@ use const PATH_SEPARATOR;
  * @since  0.9.0
  * @group  issue_5
  */
+#[Group('issue_5')]
 class vfsStreamResolveIncludePathTestCase extends TestCase
 {
     /** @var string */
@@ -52,6 +55,7 @@ class vfsStreamResolveIncludePathTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function knownFileCanBeResolved(): void
     {
         file_put_contents('vfs://root/a/path/knownFile.php', '<?php ?>');
@@ -64,6 +68,7 @@ class vfsStreamResolveIncludePathTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function unknownFileCanNotBeResolvedYieldsFalse(): void
     {
         assertFalse(@stream_resolve_include_path('path/unknownFile.php'));

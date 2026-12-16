@@ -362,6 +362,7 @@ class vfsStreamFileTestCase extends TestCase
      * @test
      * @since 1.6.5
      */
+    #[Test]
     public function seekFileBeforeBeginningDoesNotChangeOffset(): void
     {
         $this->file->setContent('foobarbaz');
@@ -374,6 +375,7 @@ class vfsStreamFileTestCase extends TestCase
      *
      * @test
      */
+    #[Test]
     public function writeReturnsAmountsOfBytesWritten(): void
     {
         assertThat($this->file->write('foo'), equals(3));
@@ -382,6 +384,7 @@ class vfsStreamFileTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeEmptyFile(): void
     {
         $this->file->write('foo');
@@ -392,6 +395,7 @@ class vfsStreamFileTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function write(): void
     {
         $this->file->setContent('foobarbaz');
@@ -548,6 +552,7 @@ class vfsStreamFileTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function getContentObject(): void
     {
         $content = new StringBasedFileContent(uniqid());

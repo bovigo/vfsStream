@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests\content;
 
 use bovigo\vfs\content\LargeFileContent;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -28,6 +30,7 @@ use const SEEK_SET;
  * @since  1.3.0
  * @group  issue_79
  */
+#[Group('issue_79')]
 class LargeFileContentTestCase extends TestCase
 {
     /**
@@ -48,6 +51,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasSizeOriginallyGiven(): void
     {
         assertThat($this->largeFileContent->size(), equals(100));
@@ -56,6 +60,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function contentIsFilledUpWithSpacesIfNoDataWritten(): void
     {
         assertThat($this->largeFileContent->content(), equals(str_repeat(' ', 100)));
@@ -64,6 +69,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readReturnsSpacesWhenNothingWrittenAtOffset(): void
     {
         assertThat($this->largeFileContent->read(10), equals(str_repeat(' ', 10)));
@@ -72,6 +78,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function readReturnsContentFilledWithSpaces(): void
     {
         $this->largeFileContent->write('foobarbaz');
@@ -82,6 +89,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeReturnsAmounfOfWrittenBytes(): void
     {
         assertThat($this->largeFileContent->write('foobarbaz'), equals(9));
@@ -90,6 +98,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writesDataAtStartWhenOffsetNotMoved(): void
     {
         $this->largeFileContent->write('foobarbaz');
@@ -102,6 +111,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeDataAtStartDoesNotIncreaseSize(): void
     {
         $this->largeFileContent->write('foobarbaz');
@@ -111,6 +121,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writesDataAtOffsetWhenOffsetMoved(): void
     {
         $this->largeFileContent->seek(50, SEEK_SET);
@@ -124,6 +135,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeDataInBetweenDoesNotIncreaseSize(): void
     {
         $this->largeFileContent->seek(50, SEEK_SET);
@@ -134,6 +146,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writesDataOverEndWhenOffsetAndDataLengthLargerThanSize(): void
     {
         $this->largeFileContent->seek(95, SEEK_SET);
@@ -147,6 +160,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeDataOverLastOffsetIncreasesSize(): void
     {
         $this->largeFileContent->seek(95, SEEK_SET);
@@ -157,6 +171,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writesDataAfterEndWhenOffsetAfterEnd(): void
     {
         $this->largeFileContent->seek(0, SEEK_END);
@@ -170,6 +185,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function writeDataAfterLastOffsetIncreasesSize(): void
     {
         $this->largeFileContent->seek(0, SEEK_END);
@@ -180,6 +196,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function truncateReducesSize(): void
     {
         assertTrue($this->largeFileContent->truncate(50));
@@ -189,6 +206,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function truncateRemovesWrittenContentAfterOffset(): void
     {
         $this->largeFileContent->seek(45, SEEK_SET);
@@ -203,6 +221,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createInstanceWithKilobytes(): void
     {
         assertThat(LargeFileContent::withKilobytes(100)->size(), equals(100 * 1024));
@@ -211,6 +230,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createInstanceWithMegabytes(): void
     {
         assertThat(LargeFileContent::withMegabytes(100)->size(), equals(100 * 1024 * 1024));
@@ -219,6 +239,7 @@ class LargeFileContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createInstanceWithGigabytes(): void
     {
         assertThat(LargeFileContent::withGigabytes(100)->size(), equals(100 * 1024 * 1024 * 1024));

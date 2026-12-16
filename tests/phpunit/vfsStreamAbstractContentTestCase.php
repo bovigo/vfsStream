@@ -798,6 +798,7 @@ class vfsStreamAbstractContentTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function renameToInvalidNameThrowsException(): void
     {
         $content = $this->createContent(0600);
