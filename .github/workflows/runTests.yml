@@ -33,6 +33,8 @@ jobs:
             dependencies: 'install'
           - php-versions: '8.0'
             dependencies: 'install'
+          - php-versions: '8.1'
+            dependencies: 'install'
 
     steps:
     - name: Checkout
@@ -68,16 +70,18 @@ jobs:
         restore-keys: ${{ runner.os }}-composer-
 
     - name: Install dependencies
-      if: matrix.php-versions != '7.4' && matrix.php-versions != '8.0'
+      if: matrix.php-versions != '7.4' && matrix.php-versions != '8.0' && matrix.php-versions != '8.1'
       run: composer ${{ matrix.dependencies }} --prefer-dist --no-progress --ignore-platform-reqs
 
-    # PHPUnit >= 10 needs PHP >= 8.1, so legacy PHP pins PHPUnit 9 via a temporary
-    # constraint override; plain update (no --ignore-platform-reqs) resolves the
-    # remaining dev dependencies for the actual PHP version.
+    # Legacy PHP pins PHPUnit 9 via a temporary constraint override: PHPUnit 11
+    # needs PHP >= 8.2, and PHPUnit 10 conflicts with the bovigo/assert versions
+    # installable on PHP <= 8.1 (sebastian/exporter). Pin >= 9.6.34 because
+    # 9.6.33 broke PHPT code coverage collection. Plain update (no
+    # --ignore-platform-reqs) resolves dev dependencies for the actual PHP version.
     - name: Install dependencies (PHPUnit 9)
-      if: matrix.php-versions == '7.4' || matrix.php-versions == '8.0'
+      if: matrix.php-versions == '7.4' || matrix.php-versions == '8.0' || matrix.php-versions == '8.1'
       run: |
-        composer require --dev "phpunit/phpunit:^9.6.29" --no-update
+        composer require --dev "phpunit/phpunit:^9.6.34" --no-update
         composer update --prefer-dist --no-progress ${{ matrix.dependencies == 'update --prefer-lowest' && '--prefer-lowest' || '' }}
 
     - name: Run test suite
