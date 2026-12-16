@@ -13,6 +13,16 @@ jobs:
   tests:
     name: PHP ${{ matrix.php-versions }} on ${{ matrix.os }} w/ ${{ matrix.dependencies }}
     runs-on: ${{ matrix.os }}
+    # Windows runners default to cmd, where our `run` steps break in ways that
+    # fail silently or late: `$(...)` is not a command substitution and
+    # `$GITHUB_OUTPUT` is not an env var (%GITHUB_OUTPUT%), so the composer cache
+    # dir output stays empty and actions/cache aborts with "Input required and
+    # not supplied: path"; `echo "::add-matcher::..."` also keeps its quotes so
+    # the workflow command is never recognized. bash is available on every OS in
+    # the matrix (Git for Windows ships it), so use it for the whole job.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
