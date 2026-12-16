@@ -1,0 +1,58 @@
+name: Code style
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linters:
+    name: Running ${{ matrix.tools.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tools:
+          - name: PHPStan
+            command: |
+              vendor/bin/phpstan analyse --error-format=checkstyle | sed '/^$/d' | cs2pr
+          - name: PHP CodeSniffer
+            command: |
+              vendor/bin/phpcs --report=checkstyle -q | cs2pr
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+            persist-credentials: false
+
+      - name: Set up PHP 8.6
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.6'
+          extensions: mbstring
+          tools: cs2pr
+
+      - name: Validate composer.json and composer.lock
+        run: composer validate
+
+      - name: Get Composer Cache Directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache dependencies
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: PHPStan
+        run: ${{ matrix.tools.command }}

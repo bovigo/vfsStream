@@ -6,6 +6,9 @@ on:
       - master
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     name: PHP ${{ matrix.php-versions }} on ${{ matrix.os }} w/ ${{ matrix.dependencies }}
@@ -14,21 +17,31 @@ jobs:
       fail-fast: false
       matrix:
         php-versions:
-          - '7.3'
           - '7.4'
           - '8.0'
           - '8.1'
           - '8.2'
+          - '8.3'
+          - '8.4'
+          - '8.5'
+          - '8.6'
         os: [ubuntu-latest, windows-latest, macOS-latest]
         dependencies: ['install', 'update --prefer-lowest', 'update']
+        exclude:
+          # lock file targets the newest supported PHP; older PHP gets a resolved dependency set instead
+          - php-versions: '7.4'
+            dependencies: 'install'
+          - php-versions: '8.0'
+            dependencies: 'install'
 
     steps:
-
     - name: Checkout
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Set up PHP ${{ matrix.php-versions }}
-      uses: shivammathur/setup-php@v2
+      uses: shivammathur/setup-php@2.40.0
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: mbstring
@@ -45,25 +58,35 @@ jobs:
 
     - name: Get Composer Cache Directory
       id: composer-cache
-      run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+      run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
     - name: Cache dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@v6.1.0
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
         restore-keys: ${{ runner.os }}-composer-
 
     - name: Install dependencies
+      if: matrix.php-versions != '7.4' && matrix.php-versions != '8.0'
       run: composer ${{ matrix.dependencies }} --prefer-dist --no-progress --ignore-platform-reqs
+
+    # PHPUnit >= 10 needs PHP >= 8.1, so legacy PHP pins PHPUnit 9 via a temporary
+    # constraint override; plain update (no --ignore-platform-reqs) resolves the
+    # remaining dev dependencies for the actual PHP version.
+    - name: Install dependencies (PHPUnit 9)
+      if: matrix.php-versions == '7.4' || matrix.php-versions == '8.0'
+      run: |
+        composer require --dev "phpunit/phpunit:^9.6.29" --no-update
+        composer update --prefer-dist --no-progress ${{ matrix.dependencies == 'update --prefer-lowest' && '--prefer-lowest' || '' }}
 
     - name: Run test suite
       run: composer run-script test -- --coverage-text
 
     - name: Notify Coveralls
-      if: matrix.php-versions == '7.3' && runner.os == 'Linux' && matrix.dependencies == 'install'
+      if: github.event_name == 'push' && matrix.php-versions == '8.6' && runner.os == 'Linux' && matrix.dependencies == 'install'
       env:
-        COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
       run: |
         composer require php-coveralls/php-coveralls
         composer run-script php-coveralls -- --verbose
