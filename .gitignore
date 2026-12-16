@@ -1,5 +1,6 @@
 /docs
 /vendor
+.phpunit.cache
 .phpunit.result.cache
 phpstan.neon
 phpunit.xml

@@ -45,6 +45,11 @@ jobs:
             dependencies: 'install'
           - php-versions: '8.1'
             dependencies: 'install'
+          # the lock file needs PHP >= 8.3: bovigo/callmap 8.1 and bovigo/assert 8.1 use
+          # typed class constants, so installing it on 8.2 only fails at run time with a
+          # ParseError because the lock skips the platform check
+          - php-versions: '8.2'
+            dependencies: 'install'
 
     steps:
     - name: Checkout
@@ -80,8 +85,16 @@ jobs:
         restore-keys: ${{ runner.os }}-composer-
 
     - name: Install dependencies
-      if: matrix.php-versions != '7.4' && matrix.php-versions != '8.0' && matrix.php-versions != '8.1'
+      if: matrix.php-versions != '7.4' && matrix.php-versions != '8.0' && matrix.php-versions != '8.1' && matrix.php-versions != '8.2'
       run: composer ${{ matrix.dependencies }} --prefer-dist --no-progress --ignore-platform-reqs
+
+    # PHP 8.2 resolves its own dependency set, which is the only way to get bovigo/callmap
+    # and bovigo/assert versions that still parse on it (8.0.x, the last line before the
+    # typed class constants were introduced). --ignore-platform-reqs must stay out of this
+    # one: it lets composer resolve the PHP 8.3-only releases again.
+    - name: Install dependencies (PHP 8.2)
+      if: matrix.php-versions == '8.2'
+      run: composer update --prefer-dist --no-progress ${{ matrix.dependencies == 'update --prefer-lowest' && '--prefer-lowest' || '' }}
 
     # Legacy PHP pins PHPUnit 9 via a temporary constraint override: PHPUnit 11
     # needs PHP >= 8.2, and PHPUnit 10 conflicts with the bovigo/assert versions
@@ -95,7 +108,11 @@ jobs:
         composer update --prefer-dist --no-progress ${{ matrix.dependencies == 'update --prefer-lowest' && '--prefer-lowest' || '' }}
 
     - name: Run test suite
-      run: composer run-script test -- --coverage-text
+      env:
+        # PHPUnit 9 cannot read the <source> element of phpunit.xml.dist, so the
+        # legacy legs run with the PHPUnit 9 configuration instead.
+        PHPUNIT_CONFIG: ${{ (matrix.php-versions == '7.4' || matrix.php-versions == '8.0' || matrix.php-versions == '8.1') && 'phpunit9.xml.dist' || 'phpunit.xml.dist' }}
+      run: composer run-script test -- --configuration "$PHPUNIT_CONFIG" --coverage-text
 
     - name: Notify Coveralls
       if: github.event_name == 'push' && matrix.php-versions == '8.6' && runner.os == 'Linux' && matrix.dependencies == 'install'

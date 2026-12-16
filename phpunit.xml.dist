@@ -1,37 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration for PHPUnit >= 10, i.e. the PHP >= 8.2 legs of the CI matrix and
+  local development. PHPUnit 9 (PHP <= 8.1) cannot read the <source> element,
+  which replaced <coverage><include> as the place the code coverage filter is
+  configured, so those runs use phpunit9.xml.dist instead. Keep the two files in
+  sync: they are meant to differ only in schema version and coverage filter.
+-->
 <phpunit
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+  xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
   backupGlobals="false"
-  backupStaticAttributes="false"
   bootstrap="vendor/autoload.php"
   colors="true"
-  convertErrorsToExceptions="true"
-  convertNoticesToExceptions="true"
-  convertWarningsToExceptions="true"
-  forceCoversAnnotation="false"
   processIsolation="false"
   stopOnError="false"
   stopOnFailure="false"
   stopOnIncomplete="false"
   stopOnSkipped="false"
-  verbose="true"
 >
-  <coverage>
+  <source>
     <include>
       <directory>src</directory>
     </include>
+  </source>
+  <testsuites>
+    <testsuite name="vfsStream tests">
+      <directory suffix=".phpt">tests/phpt</directory>
+      <directory suffix="TestCase.php">tests/phpunit</directory>
+      <!-- abstract helper shared by the wrapper tests, not a runnable test case -->
+      <exclude>tests/phpunit/vfsStreamWrapperBaseTestCase.php</exclude>
+    </testsuite>
+  </testsuites>
+  <coverage>
     <report>
       <clover outputFile="docs/phpunit/clover.xml"/>
       <html outputDirectory="docs/coverage" lowUpperBound="35" highLowerBound="70"/>
     </report>
   </coverage>
-  <testsuites>
-    <testsuite name="vfsStream tests">
-      <directory suffix=".phpt">tests/phpt</directory>
-      <directory suffix="TestCase.php">tests/phpunit</directory>
-    </testsuite>
-  </testsuites>
   <logging>
     <junit outputFile="docs/phpunit/junit.xml"/>
     <testdoxHtml outputFile="docs/phpunit/testdox.html"/>
