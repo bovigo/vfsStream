@@ -38,6 +38,7 @@
   </logging>
   <php>
     <ini name="memory_limit" value="-1"/>
-    <ini name="error_reporting" value="30719"/> <!-- E_ALL | E_STRICT -->
+    <!-- E_ALL & ~E_DEPRECATED: dev dependencies emit deprecations that break isolated test processes -->
+    <ini name="error_reporting" value="22527"/>
   </php>
 </phpunit>

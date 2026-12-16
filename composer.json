@@ -24,7 +24,7 @@
         "doctrine/coding-standard": "^8.2.1",
         "bovigo/callmap": "^6.2.1",
         "bovigo/assert": "^6.2",
-        "phpunit/phpunit": "^9.5.8",
+        "phpunit/phpunit": "^9.6.36",
         "phpstan/phpstan": "^0.12.94",
         "phpstan/phpstan-phpunit": "^0.12.21",
         "phpstan/phpstan-deprecation-rules": "^0.12.6",
@@ -49,5 +49,10 @@
     "scripts": {
         "test": "phpunit",
         "php-coveralls": "php-coveralls"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
     }
 }
