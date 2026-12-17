@@ -284,7 +284,7 @@ class vfsStreamFileTestCase extends TestCase
         $this->file->setContent('foobarbaz');
         $this->file->seek(5, SEEK_SET);
         assertTrue($this->file->seek(3));
-        assertThat($this->file->readUntilEnd(), equals('obarbaz'));
+        assertThat($this->file->readUntilEnd(), equals('barbaz'));
     }
 
     /**
