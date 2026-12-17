@@ -8,10 +8,27 @@ on:
     branches:
       - v1.6
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   tests:
     name: PHP ${{ matrix.php-versions }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # Windows runners default to cmd, where our `run` steps break in ways that
+    # fail silently or late: `$(...)` is not a command substitution and
+    # `$GITHUB_OUTPUT` is not an env var (%GITHUB_OUTPUT%), so the composer cache
+    # dir output stays empty and actions/cache aborts with "Input required and
+    # not supplied: path"; `echo "::add-matcher::..."` also keeps its quotes so
+    # the workflow command is never recognized. bash is available on every OS in
+    # the matrix (Git for Windows ships it), so use it for the whole job.
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -25,14 +42,18 @@ jobs:
           - '8.2'
           - '8.3'
           - '8.4'
+          - '8.5'
+          - '8.6'
         os: [ubuntu-latest, windows-latest, macOS-latest]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up PHP ${{ matrix.php-versions }}
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ matrix.php-versions }}
           extensions: mbstring
@@ -49,18 +70,17 @@ jobs:
 
       - name: Get Composer Cache Directory
         id: composer-cache
-        run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache dependencies
-        uses: actions/cache@v2
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies
-        run: |
-          composer install --prefer-dist --no-progress
+        run: composer install --prefer-dist --no-progress
 
       - name: Run test suite
         if: matrix.php-versions == '7.1'
