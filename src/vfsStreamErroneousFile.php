@@ -139,7 +139,7 @@ class vfsStreamErroneousFile extends vfsStreamFile
         return parent::getBytesRead();
     }
 
-    public function seek(int $offset, int $whence): bool
+    public function seek(int $offset, int $whence = SEEK_SET): bool
     {
         if (isset($this->errorMessages['seek'])) {
             trigger_error($this->errorMessages['seek'], E_USER_WARNING);

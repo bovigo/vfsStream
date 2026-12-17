@@ -276,6 +276,18 @@ class vfsStreamFileTestCase extends TestCase
     }
 
     /**
+     * @test
+     */
+    #[Test]
+    public function seekWithoutWhenceDefaultsToSeekSet(): void
+    {
+        $this->file->setContent('foobarbaz');
+        $this->file->seek(5, SEEK_SET);
+        assertTrue($this->file->seek(3));
+        assertThat($this->file->readUntilEnd(), equals('obarbaz'));
+    }
+
+    /**
      * @return mixed[][]
      */
     public static function seeks(): array
