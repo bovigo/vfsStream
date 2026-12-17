@@ -6,7 +6,7 @@
 1.6.11 (2022-07-26)
 -------------------
 
-  * Add support for PHP 8.2's `$content` property in `vfsStreamWrapper`
+  * Add support for PHP 8.2's `$context` property in `vfsStreamWrapper`
 
 1.6.10 (2021-09-25)
 -------------------
