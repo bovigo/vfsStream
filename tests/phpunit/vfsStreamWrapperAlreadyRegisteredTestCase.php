@@ -15,6 +15,7 @@ use bovigo\callmap\NewInstance;
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamException;
 use bovigo\vfs\vfsStreamWrapper;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\expect;
@@ -59,6 +60,7 @@ class vfsStreamWrapperAlreadyRegisteredTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function registerOverAnotherStreamWrapperThrowsException(): void
     {
         TestvfsStreamWrapper::unregister();

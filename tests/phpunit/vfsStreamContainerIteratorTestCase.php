@@ -15,6 +15,8 @@ use bovigo\callmap\NewInstance;
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamContent;
 use bovigo\vfs\vfsStreamDirectory;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertFalse;
@@ -73,7 +75,7 @@ class vfsStreamContainerIteratorTestCase extends TestCase
     /**
      * @return string[][]
      */
-    public function provideSwitchWithExpectations(): array
+    public static function provideSwitchWithExpectations(): array
     {
         return [
             [[vfsStream::class, 'disableDotfiles'], []],
@@ -99,6 +101,8 @@ class vfsStreamContainerIteratorTestCase extends TestCase
      * @test
      * @dataProvider  provideSwitchWithExpectations
      */
+    #[Test]
+    #[DataProvider('provideSwitchWithExpectations')]
     public function iteration(callable $switchDotFiles, array $dirs): void
     {
         $dirs[] = $this->child1;

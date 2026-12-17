@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests;
 
 use bovigo\vfs\Quota;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertFalse;
@@ -24,6 +26,7 @@ use function bovigo\assert\predicate\equals;
  *
  * @group  issue_35
  */
+#[Group('issue_35')]
 class QuotaTestCase extends TestCase
 {
     /**
@@ -44,6 +47,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function unlimitedQuotaIsNotLimited(): void
     {
         assertFalse(Quota::unlimited()->isLimited());
@@ -52,6 +56,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function limitedQuotaIsLimited(): void
     {
         assertTrue($this->quota->isLimited());
@@ -60,6 +65,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function unlimitedQuotaHasAlwaysSpaceLeft(): void
     {
         assertThat(Quota::unlimited()->spaceLeft(303), equals(303));
@@ -68,6 +74,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasNoSpaceLeftWhenUsedSpaceIsLargerThanQuota(): void
     {
         assertThat($this->quota->spaceLeft(11), equals(0));
@@ -76,6 +83,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasNoSpaceLeftWhenUsedSpaceIsEqualToQuota(): void
     {
         assertThat($this->quota->spaceLeft(10), equals(0));
@@ -84,6 +92,7 @@ class QuotaTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function hasSpaceLeftWhenUsedSpaceIsLowerThanQuota(): void
     {
         assertThat($this->quota->spaceLeft(9), equals(1));

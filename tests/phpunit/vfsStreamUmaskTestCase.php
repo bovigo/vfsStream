@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -26,6 +28,8 @@ use function mkdir;
  * @group  umask
  * @since  0.8.0
  */
+#[Group('permissions')]
+#[Group('umask')]
 class vfsStreamUmaskTestCase extends TestCase
 {
     protected function setUp(): void
@@ -41,6 +45,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function gettingUmaskSettingDoesNotChangeUmaskSetting(): void
     {
         assertThat(vfsStream::umask(), equals(0000));
@@ -49,6 +54,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function changingUmaskSettingReturnsOldUmaskSetting(): void
     {
         assertThat(vfsStream::umask(0022), equals(0000));
@@ -57,6 +63,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createFileWithDefaultUmaskSetting(): void
     {
         $file = vfsStream::newFile('foo');
@@ -66,6 +73,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createFileWithDifferentUmaskSetting(): void
     {
         vfsStream::umask(0022);
@@ -76,6 +84,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryWithDefaultUmaskSetting(): void
     {
         $directory = vfsStream::newDirectory('foo');
@@ -85,6 +94,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryWithDifferentUmaskSetting(): void
     {
         vfsStream::umask(0022);
@@ -95,6 +105,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createFileUsingStreamWithDefaultUmaskSetting(): void
     {
         $root = vfsStream::setup();
@@ -105,6 +116,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createFileUsingStreamWithDifferentUmaskSetting(): void
     {
         $root = vfsStream::setup();
@@ -116,6 +128,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryUsingStreamWithDefaultUmaskSetting(): void
     {
         $root = vfsStream::setup();
@@ -126,6 +139,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryUsingStreamWithDifferentUmaskSetting(): void
     {
         $root = vfsStream::setup();
@@ -137,6 +151,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryUsingStreamWithExplicit0(): void
     {
         $root = vfsStream::setup();
@@ -148,6 +163,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryUsingStreamWithDifferentUmaskSettingButExplicit0777(): void
     {
         $root = vfsStream::setup();
@@ -159,6 +175,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function createDirectoryUsingStreamWithDifferentUmaskSettingButExplicitModeRequestedByCall(): void
     {
         $root = vfsStream::setup();
@@ -170,6 +187,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function defaultUmaskSettingDoesNotInfluenceSetup(): void
     {
         $root = vfsStream::setup();
@@ -179,6 +197,7 @@ class vfsStreamUmaskTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function umaskSettingShouldBeRespectedBySetup(): void
     {
         vfsStream::umask(0022);

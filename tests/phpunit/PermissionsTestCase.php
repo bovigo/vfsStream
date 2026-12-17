@@ -13,6 +13,8 @@ namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamDirectory;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertFalse;
@@ -27,6 +29,7 @@ use function touch;
  *
  * @group  permissions
  */
+#[Group('permissions')]
 class PermissionsTestCase extends TestCase
 {
     /** @var vfsStreamDirectory */
@@ -48,6 +51,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_52
      */
+    #[Test]
+    #[Group('issue_52')]
     public function canNotChangePermissionWhenDirectoryNotWriteable(): void
     {
         $this->root->getChild('test_directory')->chmod(0444);
@@ -58,6 +63,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_53
      */
+    #[Test]
+    #[Group('issue_53')]
     public function canNotChangePermissionWhenFileNotOwned(): void
     {
         $this->root->getChild('test_directory')->getChild('test.file')->chown(vfsStream::OWNER_USER_1);
@@ -68,6 +75,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_52
      */
+    #[Test]
+    #[Group('issue_52')]
     public function canNotChangeOwnerWhenDirectoryNotWriteable(): void
     {
         $this->root->getChild('test_directory')->chmod(0444);
@@ -78,6 +87,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_53
      */
+    #[Test]
+    #[Group('issue_53')]
     public function canNotChangeOwnerWhenFileNotOwned(): void
     {
         $this->root->getChild('test_directory')->getChild('test.file')->chown(vfsStream::OWNER_USER_1);
@@ -88,6 +99,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_52
      */
+    #[Test]
+    #[Group('issue_52')]
     public function canNotChangeGroupWhenDirectoryNotWriteable(): void
     {
         $this->root->getChild('test_directory')->chmod(0444);
@@ -98,6 +111,8 @@ class PermissionsTestCase extends TestCase
      * @test
      * @group  issue_53
      */
+    #[Test]
+    #[Group('issue_53')]
     public function canNotChangeGroupWhenFileNotOwned(): void
     {
         $this->root->getChild('test_directory')->getChild('test.file')->chown(vfsStream::OWNER_USER_1);
@@ -109,6 +124,8 @@ class PermissionsTestCase extends TestCase
      * @group  issue_107
      * @since  1.5.0
      */
+    #[Test]
+    #[Group('issue_107')]
     public function touchOnNonWriteableDirectoryTriggersError(): void
     {
         $this->root->chmod(0555);
@@ -124,6 +141,8 @@ class PermissionsTestCase extends TestCase
      * @group  issue_107
      * @since  1.5.0
      */
+    #[Test]
+    #[Group('issue_107')]
     public function touchOnNonWriteableDirectoryDoesNotCreateFile(): void
     {
         $this->root->chmod(0555);

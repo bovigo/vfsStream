@@ -15,6 +15,8 @@ use bovigo\callmap\NewInstance;
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamException;
 use bovigo\vfs\vfsStreamWrapper;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -32,6 +34,7 @@ class vfsStreamWrapperUnregisterTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function unregisterRegisteredUrlWrapper(): void
     {
         vfsStreamWrapper::register();
@@ -43,6 +46,8 @@ class vfsStreamWrapperUnregisterTestCase extends TestCase
      * @test
      * @runInSeparateProcess
      */
+    #[Test]
+    #[RunInSeparateProcess]
     public function canNotUnregisterThirdPartyVfsScheme(): void
     {
         // Unregister possible registered URL wrapper.
@@ -62,6 +67,8 @@ class vfsStreamWrapperUnregisterTestCase extends TestCase
      * @test
      * @runInSeparateProcess
      */
+    #[Test]
+    #[RunInSeparateProcess]
     public function canNotUnregisterWhenNotInRegisteredState(): void
     {
         vfsStreamWrapper::register();
@@ -75,6 +82,7 @@ class vfsStreamWrapperUnregisterTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function unregisterWhenNotRegisteredDoesNotFail(): void
     {
         // Unregister possible registered URL wrapper.

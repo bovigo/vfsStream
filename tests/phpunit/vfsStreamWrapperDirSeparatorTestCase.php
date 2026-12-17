@@ -13,6 +13,8 @@ namespace bovigo\vfs\tests;
 
 use bovigo\vfs\vfsStream;
 use bovigo\vfs\vfsStreamDirectory;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 use function bovigo\assert\assertThat;
@@ -28,6 +30,7 @@ use function mkdir;
  * @since  0.9.0
  * @group  issue_8
  */
+#[Group('issue_8')]
 class vfsStreamWrapperDirSeparatorTestCase extends TestCase
 {
     /**
@@ -48,6 +51,7 @@ class vfsStreamWrapperDirSeparatorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function fileCanBeAccessedUsingWinDirSeparator(): void
     {
         $structure = ['foo' => ['bar' => []]];
@@ -61,6 +65,7 @@ class vfsStreamWrapperDirSeparatorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function directoryCanBeCreatedUsingWinDirSeparator(): void
     {
         mkdir('vfs://root/dir\bar\foo', 0777, true);
@@ -72,6 +77,7 @@ class vfsStreamWrapperDirSeparatorTestCase extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function directoryExitsTestUsingTrailingWinDirSeparator(): void
     {
         $structure = ['dir' => ['bar' => []]];
