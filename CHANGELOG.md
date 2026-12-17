@@ -1,7 +1,16 @@
+1.6.13 (2026-12-17)
+-------------------
+
+* Avoid deprecated spl_object_hash() on PHP 8.6
+* Set `$whence = SEEK_SET` in `vfsStreamFile::seek()` to match PHP's `seek()`, which supports only one argument calls
+
+ATTENTION: vfsStream v1.6.x is reaching end-of-life; v1.7.0 will only support PHP 8.2+.
+
 1.6.12 (2024-08-29)
 -------------------
 
-* Drop php 5 and 7.0 support as new versions enforced a syntax change that is not compatible with the old versions.
+* Drop PHP 5 and 7.0 support as new versions enforced a syntax change that is not compatible with the old versions
+* Fix PHP 8.4 deprecate-implicitly-nullable-types
 
 1.6.11 (2022-07-26)
 -------------------
