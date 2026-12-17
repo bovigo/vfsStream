@@ -142,6 +142,19 @@ class vfsStreamFileTestCase extends \BC_PHPUnit_Framework_TestCase
     }
 
     /**
+     * test seeking without whence defaults to SEEK_SET
+     *
+     * @test
+     */
+    public function seekWithoutWhenceDefaultsToSeekSet()
+    {
+        $this->file->setContent('foobarbaz');
+        $this->assertTrue($this->file->seek(5, SEEK_SET));
+        $this->assertTrue($this->file->seek(3));
+        $this->assertEquals('barbaz', $this->file->readUntilEnd());
+    }
+
+    /**
      * test seeking to offset
      *
      * @test

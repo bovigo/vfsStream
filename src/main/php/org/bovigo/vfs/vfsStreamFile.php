@@ -239,7 +239,7 @@ class vfsStreamFile extends vfsStreamAbstractContent
      * @param   int   $whence
      * @return  bool
      */
-    public function seek($offset, $whence)
+    public function seek($offset, $whence = SEEK_SET)
     {
         return $this->content->seek($offset, $whence);
     }
