@@ -157,12 +157,13 @@ class vfsStreamDirectory extends vfsStreamAbstractContent implements vfsStreamCo
                 return $child;
             }
 
-            if (! $child instanceof vfsStreamContainer) {
+            if (! $child instanceof vfsStreamContainer || ! $child->appliesTo($childName)) {
                 continue;
             }
 
-            if ($child->appliesTo($childName) && $child->hasChild($childName)) {
-                return $child->getChild($childName);
+            $nestedChild = $child->getChild($childName);
+            if ($nestedChild !== null) {
+                return $nestedChild;
             }
         }
 
