@@ -4,6 +4,7 @@
   * Add inode support
   * Namespace changed from `org\bovigo\vfs` to `bovigo\vfs`
     - The old namespace will still work, but has been deprecated. It will be removed in version 3.
+  * Fix exponential child lookup in nested directories (#305)
 
 ### BC breaks
 

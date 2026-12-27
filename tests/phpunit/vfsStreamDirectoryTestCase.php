@@ -28,6 +28,7 @@ use function bovigo\assert\assertTrue;
 use function bovigo\assert\expect;
 use function bovigo\assert\predicate\equals;
 use function bovigo\assert\predicate\isSameAs;
+use function bovigo\callmap\verify;
 
 /**
  * Test for bovigo\vfs\vfsStreamDirectory.
@@ -329,6 +330,26 @@ class vfsStreamDirectoryTestCase extends TestCase
         assertTrue($this->dir->hasChild('subdir1/subdir2/bar'), 'Level 3 path with separator exists');
         assertFalse($this->dir->hasChild('subdir1.subdir2'), 'Path with period does not exist');
         assertFalse($this->dir->hasChild('subdir1.subdir2/bar'), 'Nested path with period does not exist');
+    }
+
+    /**
+     * @test
+     * @group  issue_256
+     * @group  regression
+     */
+    #[Test]
+    #[Group('issue_256')]
+    #[Group('regression')]
+    public function looksUpNestedChildOnlyOncePerDirectory(): void
+    {
+        $content = $this->createChild();
+        $deepest = NewInstance::of(vfsStreamDirectory::class, ['deepest']);
+        $deepest->addChild($content);
+        $this->dir->addChild(vfsStream::newDirectory('a/b/c/d'));
+        $this->dir->getChild('a/b/c/d')->addChild($deepest);
+
+        assertThat($this->dir->getChild('a/b/c/d/deepest/bar'), isSameAs($content));
+        verify($deepest, 'getChild')->wasCalledOnce();
     }
 
     /**
