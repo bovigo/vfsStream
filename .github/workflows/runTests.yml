@@ -62,7 +62,7 @@ jobs:
         persist-credentials: false
 
     - name: Set up PHP ${{ matrix.php-versions }}
-      uses: shivammathur/setup-php@2.40.0
+      uses: shivammathur/setup-php@2.41.0
       with:
         php-version: ${{ matrix.php-versions }}
         extensions: mbstring
