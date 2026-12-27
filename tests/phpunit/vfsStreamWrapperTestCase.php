@@ -609,6 +609,52 @@ class vfsStreamWrapperTestCase extends vfsStreamWrapperBaseTestCase
 
     /**
      * @test
+     * @dataProvider subdirectoriesOfSubdir
+     */
+    #[Test]
+    #[DataProvider('subdirectoriesOfSubdir')]
+    public function renameDirectoryIntoItselfTriggersWarningAndDoesNotChangeFiles(string $target): void
+    {
+        $oldURL = $this->subdir->url();
+        $fileURL = $this->fileInSubdir->url();
+        expect(function () use ($oldURL, $target): void {
+            assertFalse(rename($oldURL, $target));
+        })->triggers(E_USER_WARNING)
+          ->after($oldURL, isExistingDirectory())
+          ->after($fileURL, isExistingFile())
+          ->after($target, isNonExistingDirectory());
+    }
+
+    /**
+     * @return string[][]
+     */
+    public static function subdirectoriesOfSubdir(): array
+    {
+        return [
+            [vfsStream::url('root/subdir/inside')],
+            [vfsStream::url('root/subdir/./inside')],
+        ];
+    }
+
+    /**
+     * @test
+     */
+    #[Test]
+    public function renameDirectoryIntoNestedSubdirectoryTriggersWarningAndDoesNotChangeFiles(): void
+    {
+        vfsStream::newDirectory('nested')->at($this->subdir);
+        $oldURL = $this->subdir->url();
+        $target = vfsStream::url('root/subdir/nested/inside');
+        expect(function () use ($oldURL, $target): void {
+            assertFalse(rename($oldURL, $target));
+        })->triggers(E_USER_WARNING)
+          ->after($oldURL, isExistingDirectory())
+          ->after(vfsStream::url('root/subdir/nested'), isExistingDirectory())
+          ->after($this->fileInSubdir->url(), isExistingFile());
+    }
+
+    /**
+     * @test
      */
     #[Test]
     public function moveFileToAnotherDirectoryDirectory(): void

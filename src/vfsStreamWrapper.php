@@ -848,6 +848,17 @@ class vfsStreamWrapper
             return false;
         }
 
+        // a directory can not be moved into itself or one of its own subdirectories
+        if (
+            $srcContent->getType() === vfsStreamContent::TYPE_DIR
+            && $dstRealPath !== $srcRealPath
+            && strpos($dstRealPath, $srcRealPath . '/') === 0
+        ) {
+            trigger_error('Invalid argument', E_USER_WARNING);
+
+            return false;
+        }
+
         $dstNames = $this->splitPath($dstRealPath);
 
         /** @var vfsStreamDirectory|null $dstParentContent */
