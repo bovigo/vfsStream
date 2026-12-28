@@ -588,6 +588,50 @@ class vfsStreamWrapperFileTestCase extends vfsStreamWrapperBaseTestCase
 
     /**
      * @test
+     * @dataProvider modesWithoutPermission
+     */
+    #[Test]
+    #[DataProvider('modesWithoutPermission')]
+    public function cannotOpenExistingFileWithoutPermissionForMode(int $permissions, string $mode): void
+    {
+        $this->fileInSubdir->chmod($permissions);
+        assertFalse(@fopen($this->fileInSubdir->url(), $mode));
+        assertThat($this->fileInSubdir->getContent(), equals('file 1'));
+    }
+
+    /**
+     * @return mixed[][]
+     */
+    public static function modesWithoutPermission(): array
+    {
+        return [
+            'r+ on read only file' => [0400, 'r+'],
+            'w+ on read only file' => [0400, 'w+'],
+            'a+ on read only file' => [0400, 'a+'],
+            'c on read only file' => [0400, 'c'],
+            'c+ on read only file' => [0400, 'c+'],
+            'r+ on write only file' => [0200, 'r+'],
+            'w+ on write only file' => [0200, 'w+'],
+            'a+ on write only file' => [0200, 'a+'],
+            'c+ on write only file' => [0200, 'c+'],
+        ];
+    }
+
+    /**
+     * @test
+     */
+    #[Test]
+    public function canOpenWriteOnlyFileWithModeC(): void
+    {
+        $this->fileInSubdir->chmod(0200);
+        $fp = fopen($this->fileInSubdir->url(), 'c');
+        assertThat(fwrite($fp, 'FILE'), equals(4));
+        fclose($fp);
+        assertThat($this->fileInSubdir->getContent(), equals('FILE 1'));
+    }
+
+    /**
+     * @test
      */
     #[Test]
     public function cannotRenameToNonWritableDir(): void

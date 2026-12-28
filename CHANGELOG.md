@@ -2,6 +2,7 @@
 ------------------
 
   * Add inode support
+  * `fopen()` now checks read and write permission for every mode, before this `r+`, `c` and `c+` could open a read-only file, and `w+` and `a+` a write-only file
   * Namespace changed from `org\bovigo\vfs` to `bovigo\vfs`
     - The old namespace will still work, but has been deprecated. It will be removed in version 3.
 
