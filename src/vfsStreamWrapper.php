@@ -349,9 +349,20 @@ class vfsStreamWrapper
             }
 
             if (
-                ($mode === self::TRUNCATE || $mode === self::APPEND) &&
+                $this->mode !== self::READONLY &&
                 $this->content->isWritable(vfsStream::getCurrentUser(), vfsStream::getCurrentGroup()) === false
             ) {
+                return false;
+            }
+
+            if (
+                $this->mode !== self::WRITEONLY &&
+                $this->content->isReadable(vfsStream::getCurrentUser(), vfsStream::getCurrentGroup()) === false
+            ) {
+                if (($options & STREAM_REPORT_ERRORS) === STREAM_REPORT_ERRORS) {
+                    trigger_error('Permission denied', E_USER_WARNING);
+                }
+
                 return false;
             }
 
@@ -360,14 +371,6 @@ class vfsStreamWrapper
             } elseif ($mode === self::APPEND) {
                 $this->content->openForAppend();
             } else {
-                if (! $this->content->isReadable(vfsStream::getCurrentUser(), vfsStream::getCurrentGroup())) {
-                    if (($options & STREAM_REPORT_ERRORS) === STREAM_REPORT_ERRORS) {
-                        trigger_error('Permission denied', E_USER_WARNING);
-                    }
-
-                    return false;
-                }
-
                 $this->content->open();
             }
 
